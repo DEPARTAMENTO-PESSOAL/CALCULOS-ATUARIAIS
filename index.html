@@ -9,18 +9,25 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
+      --primary: #146c38;
+      --primary-hover: #0f542b;
+      --primary-soft: #e6f4ea;
+      --primary-border: #a8dab5;
+      --bg: #f4f7f5;
+      --surface: #ffffff;
+      --surface-alt: #eef3ef;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #d5e0d8;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --radius: 10px;
+    }
+
+    [data-palette="teal"] {
       --primary: #0f766e;
       --primary-hover: #115e59;
       --primary-soft: #f0fdfa;
       --primary-border: #99f6e4;
-      --bg: #f8fafc;
-      --surface: #ffffff;
-      --surface-alt: #f1f5f9;
-      --text: #0f172a;
-      --text-muted: #475569;
-      --border: #e2e8f0;
-      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
-      --radius: 12px;
     }
 
     [data-palette="azul"] {
@@ -28,13 +35,6 @@
       --primary-hover: #1e40af;
       --primary-soft: #eff6ff;
       --primary-border: #bfdbfe;
-    }
-
-    [data-palette="esmeralda"] {
-      --primary: #047857;
-      --primary-hover: #065f46;
-      --primary-soft: #ecfdf5;
-      --primary-border: #a7f3d0;
     }
 
     [data-palette="indigo"] {
@@ -51,8 +51,8 @@
       --text: #f1f5f9;
       --text-muted: #94a3b8;
       --border: #1e293b;
-      --primary-soft: rgba(20, 184, 166, 0.12);
-      --primary-border: rgba(45, 212, 191, 0.3);
+      --primary-soft: rgba(20, 108, 56, 0.22);
+      --primary-border: rgba(74, 222, 128, 0.3);
       --shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
     }
 
@@ -67,9 +67,9 @@
     }
 
     .container {
-      max-width: 1340px;
+      max-width: 1420px;
       margin: 0 auto;
-      padding: 24px 20px 48px;
+      padding: 22px 18px 48px;
     }
 
     /* Header */
@@ -78,12 +78,12 @@
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 16px;
-      margin-bottom: 24px;
+      gap: 14px;
+      margin-bottom: 20px;
     }
 
     .brand h1 {
-      font-size: 1.45rem;
+      font-size: 1.4rem;
       font-weight: 800;
       letter-spacing: -0.02em;
       display: flex;
@@ -104,7 +104,7 @@
     }
 
     .brand p {
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       color: var(--text-muted);
       margin-top: 2px;
     }
@@ -141,9 +141,9 @@
 
     .btn {
       font-family: inherit;
-      font-size: 0.82rem;
+      font-size: 0.81rem;
       font-weight: 600;
-      padding: 8px 14px;
+      padding: 8px 13px;
       border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--surface);
@@ -172,15 +172,15 @@
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
-      margin-bottom: 24px;
+      gap: 14px;
+      margin-bottom: 20px;
     }
 
     .kpi-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 18px 20px;
+      padding: 16px 18px;
       box-shadow: var(--shadow);
     }
 
@@ -190,18 +190,18 @@
     }
 
     .kpi-label {
-      font-size: 0.78rem;
-      font-weight: 600;
+      font-size: 0.75rem;
+      font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.04em;
       color: var(--text-muted);
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     .kpi-card.highlight .kpi-label { color: var(--primary); }
 
     .kpi-value {
-      font-size: 1.55rem;
+      font-size: 1.5rem;
       font-weight: 800;
       letter-spacing: -0.02em;
       font-variant-numeric: tabular-nums;
@@ -210,9 +210,9 @@
     .kpi-card.highlight .kpi-value { color: var(--primary); }
 
     .kpi-sub {
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       color: var(--text-muted);
-      margin-top: 4px;
+      margin-top: 3px;
     }
 
     /* Tabs */
@@ -220,15 +220,15 @@
       display: flex;
       gap: 6px;
       border-bottom: 1px solid var(--border);
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       overflow-x: auto;
     }
 
     .tab-btn {
       font-family: inherit;
-      font-size: 0.88rem;
+      font-size: 0.87rem;
       font-weight: 600;
-      padding: 10px 16px;
+      padding: 9px 15px;
       border: none;
       background: transparent;
       color: var(--text-muted);
@@ -248,14 +248,14 @@
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
 
-    /* Cards & Form */
+    /* Cards & Servidor Form (Modelo Planilha) */
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 20px;
+      padding: 18px;
       box-shadow: var(--shadow);
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .card-header {
@@ -264,11 +264,11 @@
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .card-title {
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 700;
     }
 
@@ -277,100 +277,148 @@
       color: var(--text-muted);
     }
 
-    .servidor-grid {
-      display: grid;
-      grid-template-columns: 140px 1.6fr 180px 1.4fr;
-      gap: 14px;
-    }
-
-    .field label {
-      display: block;
-      font-size: 0.76rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-      color: var(--text-muted);
-      margin-bottom: 5px;
-    }
-
-    .field input {
-      width: 100%;
-      font-family: inherit;
-      font-size: 0.9rem;
-      padding: 9px 12px;
+    .batch-rate-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-alt);
+      padding: 6px 12px;
       border-radius: 8px;
       border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--text);
-      outline: none;
-      transition: border-color 0.15s;
+      font-size: 0.8rem;
+      font-weight: 600;
     }
 
-    .field input:focus { border-color: var(--primary); }
+    .batch-rate-box input {
+      width: 68px;
+      text-align: right;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 4px 6px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+    }
 
-    /* Table */
+    .servidor-sheet-table {
+      width: 100%;
+      border-collapse: collapse;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .servidor-sheet-table th {
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 7px 10px;
+      text-align: center;
+      border-right: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .servidor-sheet-table td {
+      background: var(--primary-soft);
+      padding: 6px 8px;
+      border-right: 1px solid var(--border);
+    }
+
+    .servidor-sheet-table input {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 6px 8px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      background: rgba(255, 255, 255, 0.75);
+      color: #0f172a;
+      outline: none;
+    }
+
+    [data-theme="dark"] .servidor-sheet-table input {
+      background: rgba(15, 23, 42, 0.75);
+      color: #f1f5f9;
+    }
+
+    .servidor-sheet-table input:focus {
+      border-color: var(--primary);
+      background: var(--surface);
+    }
+
+    /* Main Table */
     .table-wrap {
       overflow-x: auto;
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 8px;
     }
 
-    table {
+    table.main-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
     }
 
-    thead th {
-      background: var(--surface-alt);
-      color: var(--text-muted);
+    table.main-table thead th {
+      background: var(--primary);
+      color: #ffffff;
       font-weight: 700;
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      padding: 11px 12px;
+      padding: 10px 10px;
       text-align: left;
-      border-bottom: 1px solid var(--border);
+      border-right: 1px solid rgba(255, 255, 255, 0.16);
       white-space: nowrap;
     }
 
-    thead th.num, tbody td.num, tfoot td.num { text-align: right; }
-    thead th.center, tbody td.center { text-align: center; }
+    table.main-table thead th.num,
+    table.main-table tbody td.num,
+    table.main-table tfoot td.num { text-align: right; }
 
-    tbody tr {
-      animation: rowFadeIn 0.18s ease-out;
+    table.main-table thead th.center,
+    table.main-table tbody td.center { text-align: center; }
+
+    table.main-table tbody tr {
+      animation: rowFadeIn 0.16s ease-out;
     }
 
     @keyframes rowFadeIn {
-      from { opacity: 0; transform: translateY(-4px); }
+      from { opacity: 0; transform: translateY(-3px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    tbody td {
-      padding: 8px 10px;
+    table.main-table tbody td {
+      padding: 6px 10px;
       border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
       font-variant-numeric: tabular-nums;
       vertical-align: middle;
     }
 
-    tbody tr:hover { background: var(--surface-alt); }
+    table.main-table tbody tr:hover { background: var(--surface-alt); }
 
-    tbody tr.row-13 {
+    table.main-table tbody tr.row-13 {
       background: var(--primary-soft);
     }
 
     .row-index {
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 700;
       color: var(--text-muted);
     }
 
     .comp-input {
-      width: 118px;
+      width: 112px;
       font-family: inherit;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 700;
-      padding: 6px 10px;
+      padding: 5px 8px;
       border-radius: 6px;
       border: 1px solid var(--border);
       background: var(--bg);
@@ -383,18 +431,16 @@
       background: var(--surface);
     }
 
-    .comp-input.invalid {
-      border-color: #f59e0b;
-    }
+    .comp-input.invalid { border-color: #f59e0b; }
 
     .money-input {
-      width: 136px;
+      width: 130px;
       text-align: right;
       font-family: inherit;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 600;
       font-variant-numeric: tabular-nums;
-      padding: 6px 10px;
+      padding: 5px 8px;
       border-radius: 6px;
       border: 1px solid var(--border);
       background: var(--bg);
@@ -405,6 +451,39 @@
       outline: none;
       border-color: var(--primary);
       background: var(--surface);
+    }
+
+    .rate-input-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 3px;
+    }
+
+    .rate-input {
+      width: 66px;
+      text-align: right;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      padding: 5px 6px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .rate-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: var(--surface);
+    }
+
+    .rate-suffix {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
     }
 
     .aliq-pill {
@@ -426,6 +505,7 @@
     .leg-text {
       font-size: 0.82rem;
       font-weight: 500;
+      white-space: nowrap;
     }
 
     .leg-text.empty {
@@ -446,19 +526,47 @@
 
     .btn-del:hover { background: rgba(239, 68, 68, 0.12); }
 
-    tfoot td {
+    table.main-table tfoot td {
       background: var(--surface-alt);
       font-weight: 800;
-      padding: 12px;
+      padding: 11px 10px;
       border-top: 2px solid var(--border);
       font-variant-numeric: tabular-nums;
     }
 
-    tfoot tr.grand-total td {
+    table.main-table tfoot tr.grand-total td {
       background: var(--primary-soft);
       color: var(--primary);
-      font-size: 0.95rem;
+      font-size: 0.94rem;
     }
+
+    /* Reference & Summary Tables */
+    table.std-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+
+    table.std-table th {
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 10px 12px;
+      text-align: left;
+    }
+
+    table.std-table th.num, table.std-table td.num { text-align: right; }
+
+    table.std-table td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      font-variant-numeric: tabular-nums;
+    }
+
+    table.std-table tbody tr:hover { background: var(--surface-alt); }
 
     /* Modal */
     .modal-backdrop {
@@ -478,7 +586,7 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
-      max-width: 560px;
+      max-width: 580px;
       width: 100%;
       padding: 22px;
       box-shadow: 0 20px 35px rgba(0, 0, 0, 0.25);
@@ -509,43 +617,41 @@
 
     /* Print */
     @media print {
-      .toolbar, .tabs, .no-print, .btn-del, .row-trailing-empty { display: none !important; }
+      .toolbar, .tabs, .no-print, .btn-del, .row-trailing-empty, .batch-rate-box { display: none !important; }
       body { background: #ffffff; color: #000000; }
       .container { max-width: 100%; padding: 0; }
       .card, .kpi-card { box-shadow: none; border: 1px solid #cbd5e1; break-inside: avoid; }
-      .money-input, .comp-input { border: none; background: transparent; padding: 0; width: auto; }
+      .money-input, .comp-input, .rate-input { border: none; background: transparent; padding: 0; width: auto; }
       .tab-panel { display: block !important; }
       #tab-tabela { page-break-before: always; }
     }
 
     @media (max-width: 960px) {
       .kpi-grid { grid-template-columns: repeat(2, 1fr); }
-      .servidor-grid { grid-template-columns: 1fr 1fr; }
     }
 
     @media (max-width: 560px) {
       .kpi-grid { grid-template-columns: 1fr; }
-      .servidor-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
-<body data-palette="teal" data-theme="light">
+<body data-palette="verde" data-theme="light">
   <div class="container">
     <!-- Cabeçalho -->
     <header class="topbar">
       <div class="brand">
         <h1>
           Cálculo Atuarial — Restituição Previdenciária
-          <span class="badge-rule">Lançamento Dinâmico</span>
+          <span class="badge-rule">Modelo Planilha</span>
         </h1>
-        <p>Informe a competência e a verba temporária: a legislação e as alíquotas são puxadas automaticamente</p>
+        <p>Informe a competência, a verba temporária e a alíquota do segurado (%) para calcular automaticamente</p>
       </div>
 
       <div class="toolbar">
         <div class="palette-picker" title="Paleta de cores">
-          <button class="swatch active" data-set-palette="teal" style="background:#0f766e" aria-label="Verde-azulado"></button>
+          <button class="swatch active" data-set-palette="verde" style="background:#146c38" aria-label="Verde Planilha"></button>
+          <button class="swatch" data-set-palette="teal" style="background:#0f766e" aria-label="Verde-azulado"></button>
           <button class="swatch" data-set-palette="azul" style="background:#1d4ed8" aria-label="Azul"></button>
-          <button class="swatch" data-set-palette="esmeralda" style="background:#047857" aria-label="Esmeralda"></button>
           <button class="swatch" data-set-palette="indigo" style="background:#4338ca" aria-label="Índigo"></button>
         </div>
         <button class="btn" id="btnTheme">🌙 Modo Escuro</button>
@@ -565,14 +671,14 @@
         <div class="kpi-sub" id="kpiCount">0 competências lançadas</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">Alíq. Segurado (14%)</div>
+        <div class="kpi-label">Cálculo Segurado</div>
         <div class="kpi-value" id="kpiSegurado">R$ 0,00</div>
-        <div class="kpi-sub">Contribuição retida do servidor</div>
+        <div class="kpi-sub">Verba × Alíq. Segurado (%)</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">Alíq. Patronal (Legislação)</div>
+        <div class="kpi-label">Alíq. Patronal Conf. Legislação</div>
         <div class="kpi-value" id="kpiPatronal">R$ 0,00</div>
-        <div class="kpi-sub">Conforme competência informada</div>
+        <div class="kpi-sub">Puxada conforme competência</div>
       </div>
       <div class="kpi-card highlight">
         <div class="kpi-label">Total de Restituição</div>
@@ -591,66 +697,72 @@
     <!-- ABA 1: CÁLCULO ATUARIAL -->
     <section id="tab-calculo" class="tab-panel active">
       <div class="card">
-        <div class="card-header">
-          <h2 class="card-title">Identificação do Servidor</h2>
-        </div>
-        <div class="servidor-grid">
-          <div class="field">
-            <label for="srvId">ID do Servidor</label>
-            <input type="text" id="srvId" placeholder="Ex.: 114023" />
-          </div>
-          <div class="field">
-            <label for="srvNome">Nome do Servidor</label>
-            <input type="text" id="srvNome" placeholder="Nome completo" />
-          </div>
-          <div class="field">
-            <label for="srvCpf">CPF</label>
-            <input type="text" id="srvCpf" placeholder="000.000.000-00" maxlength="14" />
-          </div>
-          <div class="field">
-            <label for="srvCargo">Cargo</label>
-            <input type="text" id="srvCargo" placeholder="Cargo efetivo" />
-          </div>
+        <div class="table-wrap">
+          <table class="servidor-sheet-table">
+            <thead>
+              <tr>
+                <th style="width: 15%;">ID DO SERVIDOR</th>
+                <th style="width: 35%;">NOME DO SERVIDOR</th>
+                <th style="width: 22%;">CPF</th>
+                <th style="width: 28%;">CARGO</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><input type="text" id="srvId" placeholder="Ex.: 114023" /></td>
+                <td><input type="text" id="srvNome" placeholder="Nome do servidor" /></td>
+                <td><input type="text" id="srvCpf" placeholder="-" maxlength="14" /></td>
+                <td><input type="text" id="srvCargo" placeholder="-" /></td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
 
       <div class="card">
         <div class="card-header">
           <div>
-            <h2 class="card-title">Memória de Cálculo por Competência</h2>
-            <p class="hint-text">Digite a competência (ex.: <strong>01/2021</strong> ou <strong>13º/2021</strong>) e o valor — novas linhas aparecem automaticamente abaixo.</p>
+            <h2 class="card-title">Lançamento por Competência</h2>
+            <p class="hint-text">Digite a competência (ex.: <strong>jan/21</strong>, <strong>01/2021</strong> ou <strong>13º 2021</strong>) e a verba — novas linhas aparecem automaticamente abaixo.</p>
+          </div>
+          <div class="batch-rate-box no-print">
+            <label for="defaultSegRate">Alíq. Segurado padrão (%):</label>
+            <input type="number" id="defaultSegRate" step="0.01" min="0" max="100" value="14" />
+            <button type="button" class="btn" id="btnApplyDefaultRate" style="padding: 5px 10px;">Aplicar em todas</button>
           </div>
         </div>
 
         <datalist id="competenciasSugestoes"></datalist>
 
         <div class="table-wrap">
-          <table>
+          <table class="main-table">
             <thead>
               <tr>
-                <th class="center" style="width: 46px;">#</th>
-                <th style="width: 138px;">Competência</th>
-                <th class="num" style="width: 156px;">Verba Temporária (R$)</th>
-                <th class="num">Alíq. Segurado 14%</th>
-                <th class="num">Alíq. Patronal (R$)</th>
-                <th class="num">Subtotal Restituição</th>
-                <th>Legislação (Automática)</th>
-                <th>Alíquota Patronal</th>
-                <th class="no-print" style="width: 42px;"></th>
+                <th class="center" style="width: 42px;">#</th>
+                <th style="width: 128px;">COMPETÊNCIA</th>
+                <th class="num" style="width: 148px;">VERBA TEMPORÁRIA</th>
+                <th class="num" style="width: 124px;">ALÍQ. SEGURADO</th>
+                <th class="num">CÁLCULO SEGURADO</th>
+                <th class="num">ALÍQ. PATRONAL CONF. LEGISLAÇÃO</th>
+                <th class="num">SUBTOTAL RESTITUIÇÃO</th>
+                <th>LEGISLAÇÃO</th>
+                <th>ALÍQUOTA</th>
+                <th class="no-print" style="width: 40px;"></th>
               </tr>
             </thead>
             <tbody id="tbodyCalculo"></tbody>
             <tfoot>
               <tr>
-                <td colspan="2">TOTAL GERAL</td>
+                <td colspan="2">TOTAL</td>
                 <td class="num" id="ftVerba">R$ 0,00</td>
+                <td></td>
                 <td class="num" id="ftSegurado">R$ 0,00</td>
                 <td class="num" id="ftPatronal">R$ 0,00</td>
                 <td class="num" id="ftSubtotal">R$ 0,00</td>
                 <td colspan="3"></td>
               </tr>
               <tr class="grand-total">
-                <td colspan="3">TOTAL DE RESTITUIÇÃO (SEGURADO + PATRONAL)</td>
+                <td colspan="4">TOTAL DE RESTITUIÇÃO (CÁLCULO SEGURADO + ALÍQ. PATRONAL)</td>
                 <td class="num" colspan="3" id="ftGrandTotal">R$ 0,00</td>
                 <td colspan="3"></td>
               </tr>
@@ -667,13 +779,13 @@
           <h2 class="card-title">Resumo Consolidado por Legislação</h2>
         </div>
         <div class="table-wrap">
-          <table>
+          <table class="std-table">
             <thead>
               <tr>
                 <th>Legislação</th>
                 <th class="num">Competências</th>
                 <th class="num">Base Verba Temporária</th>
-                <th class="num">Alíq. Segurado (14%)</th>
+                <th class="num">Cálculo Segurado</th>
                 <th class="num">Alíq. Patronal</th>
                 <th class="num">Total Restituição</th>
               </tr>
@@ -688,13 +800,13 @@
           <h2 class="card-title">Resumo Consolidado por Exercício (Ano)</h2>
         </div>
         <div class="table-wrap">
-          <table>
+          <table class="std-table">
             <thead>
               <tr>
                 <th>Exercício</th>
                 <th class="num">Competências</th>
                 <th class="num">Base Verba Temporária</th>
-                <th class="num">Alíq. Segurado (14%)</th>
+                <th class="num">Cálculo Segurado</th>
                 <th class="num">Alíq. Patronal</th>
                 <th class="num">Total Restituição</th>
               </tr>
@@ -712,7 +824,7 @@
           <h2 class="card-title">Histórico de Alíquotas Patronais — Legislação Municipal (ATUARIAL TABELA)</h2>
         </div>
         <div class="table-wrap">
-          <table>
+          <table class="std-table">
             <thead>
               <tr>
                 <th>Competência / Vigência</th>
@@ -733,8 +845,8 @@
   <div class="modal-backdrop" id="pasteModal">
     <div class="modal">
       <h3>Colar Dados do Excel</h3>
-      <p>Você pode colar <strong>2 colunas</strong> (Competência + Verba Temporária) ou <strong>1 coluna</strong> (apenas Competências ou apenas Valores). As linhas e legislações serão geradas automaticamente.</p>
-      <textarea id="pasteArea" placeholder="01/2021&#9;1345,10&#10;02/2021&#9;1494,56&#10;03/2021&#9;1544,37"></textarea>
+      <p>Cole linhas copiadas do Excel com <strong>2 colunas</strong> (Competência + Verba) ou <strong>3 colunas</strong> (Competência + Verba + % Segurado).</p>
+      <textarea id="pasteArea" placeholder="jan/21&#9;1.345,10&#9;14&#10;fev/21&#9;1.494,56&#9;14&#10;mar/21&#9;1.544,37&#9;14"></textarea>
       <div class="modal-actions">
         <button class="btn" id="btnCancelPaste">Cancelar</button>
         <button class="btn btn-primary" id="btnApplyPaste">Aplicar Lançamentos</button>
@@ -743,6 +855,22 @@
   </div>
 
   <script>
+    const MESES_ABREV = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+    const MAPA_MESES = {
+      jan: 1, janeiro: 1, "01": 1, "1": 1,
+      fev: 2, fevereiro: 2, "02": 2, "2": 2,
+      mar: 3, marco: 3, "março": 3, "03": 3, "3": 3,
+      abr: 4, abril: 4, "04": 4, "4": 4,
+      mai: 5, maio: 5, "05": 5, "5": 5,
+      jun: 6, junho: 6, "06": 6, "6": 6,
+      jul: 7, julho: 7, "07": 7, "7": 7,
+      ago: 8, agosto: 8, "08": 8, "8": 8,
+      set: 9, setembro: 9, "09": 9, "9": 9,
+      out: 10, outubro: 10, "10": 10,
+      nov: 11, novembro: 11, "11": 11,
+      dez: 12, dezembro: 12, "12": 12
+    };
+
     const TABELA_REFERENCIA = [
       ["04/2011 a 2018", "Lei Complementar nº 153/2011", "Definido em avaliação atuarial", "Definido em avaliação atuarial", "Variável"],
       ["2019 (Inicial)", "Lei Complementar nº 219/2019", "Custo operacional normal", "Escalonamento de amortização", "17,82%"],
@@ -759,28 +887,27 @@
     ];
 
     const EXEMPLO_PLANILHA = [
-      ["01/2021", 1345.10], ["02/2021", 1494.56], ["03/2021", 1544.37], ["04/2021", 1444.74],
-      ["05/2021", 1494.56], ["06/2021", 1494.56], ["07/2021", 1496.56], ["08/2021", 1494.55],
-      ["09/2021", 1494.56], ["10/2021", 1494.56], ["11/2021", 1494.56], ["12/2021", 1494.56],
-      ["13º 2021", 1494.56], ["01/2022", 1546.63], ["02/2022", 1510.04], ["03/2022", 1562.11],
-      ["04/2022", 1562.11], ["05/2022", 1719.26], ["06/2022", 1719.26], ["07/2022", 1719.26],
-      ["08/2022", 1719.26], ["09/2022", 1719.26], ["10/2022", 1719.26], ["11/2022", 2253.57],
-      ["12/2022", 1719.26], ["13º 2022", 1719.26], ["01/2023", 1719.26], ["02/2023", 1719.26],
-      ["03/2023", 1818.81], ["04/2023", 1818.81], ["05/2023", 1819.81], ["06/2023", 1818.81],
-      ["07/2023", 1818.81], ["08/2023", 1818.81], ["09/2023", 1818.81], ["10/2023", 1771.39],
-      ["11/2023", 1818.81], ["12/2023", 1818.81], ["13º/2023", 1818.81], ["01/2024", 1818.81],
-      ["02/2024", 1754.12], ["03/2024", 1902.84], ["04/2024", 1902.84], ["05/2024", 1902.84],
-      ["06/2024", 2093.12], ["07/2024", 1712.55], ["08/2024", 1902.84], ["09/2024", 1902.84],
-      ["10/2024", 1902.84], ["11/2024", 1902.84], ["12/2024", 1902.84], ["13º/2024", 1902.84],
-      ["01/2025", 1902.84], ["02/2025", 1902.84], ["03/2025", 1937.25], ["04/2025", 1994.74],
-      ["05/2025", 1994.74], ["06/2025", 1994.74], ["07/2025", 1994.74], ["08/2025", 1994.73],
-      ["09/2025", 1994.74], ["10/2025", 1994.74], ["11/2025", 1994.74], ["12/2025", 1994.74],
-      ["13º/2025", 1994.74], ["01/2026", 1994.74], ["02/2026", 1994.74]
+      ["jan/21", 1345.10], ["fev/21", 1494.56], ["mar/21", 1544.37], ["abr/21", 1444.74],
+      ["mai/21", 1494.56], ["jun/21", 1494.56], ["jul/21", 1496.56], ["ago/21", 1494.55],
+      ["set/21", 1494.56], ["out/21", 1494.56], ["nov/21", 1494.56], ["dez/21", 1494.56],
+      ["13º 2021", 1494.56], ["jan/22", 1546.63], ["fev/22", 1510.04], ["mar/22", 1562.11],
+      ["abr/22", 1562.11], ["mai/22", 1719.26], ["jun/22", 1719.26], ["jul/22", 1719.26],
+      ["ago/22", 1719.26], ["set/22", 1719.26], ["out/22", 1719.26], ["nov/22", 2253.57],
+      ["dez/22", 1719.26], ["13º 2022", 1719.26], ["jan/23", 1719.26], ["fev/23", 1719.26],
+      ["mar/23", 1818.81], ["abr/23", 1818.81], ["mai/23", 1819.81], ["jun/23", 1818.81],
+      ["jul/23", 1818.81], ["ago/23", 1818.81], ["set/23", 1818.81], ["out/23", 1771.39],
+      ["nov/23", 1818.81], ["dez/23", 1818.81], ["13º/2023", 1818.81], ["jan/24", 1818.81],
+      ["fev/24", 1754.12], ["mar/24", 1902.84], ["abr/24", 1902.84], ["mai/24", 1902.84],
+      ["jun/24", 2093.12], ["jul/24", 1712.55], ["ago/24", 1902.84], ["set/24", 1902.84],
+      ["out/24", 1902.84], ["nov/24", 1902.84], ["dez/24", 1902.84], ["13º/2024", 1902.84],
+      ["jan/25", 1902.84], ["fev/25", 1902.84], ["mar/25", 1937.25], ["abr/25", 1994.74],
+      ["mai/25", 1994.74], ["jun/25", 1994.74], ["jul/25", 1994.74], ["ago/25", 1994.73],
+      ["set/25", 1994.74], ["out/25", 1994.74], ["nov/25", 1994.74], ["dez/25", 1994.74],
+      ["13º/2025", 1994.74], ["jan/26", 1994.74], ["fev/26", 1994.74]
     ];
 
     /**
-     * Identifica automaticamente a legislação e as alíquotas a partir do texto digitado na competência.
-     * Aceita formatos como: "01/2021", "1/2021", "01/21", "012021", "13º/2021", "13º 2021", "13/2023".
+     * Aceita formatos como: "jan/21", "jan/2021", "01/2021", "1/21", "012021", "13º 2021", "13º/2023".
      */
     function resolverCompetencia(raw) {
       if (!raw || !raw.trim()) return null;
@@ -790,17 +917,17 @@
       let ano = null;
       let is13 = false;
 
-      // Verifica 13º salário (ex.: 13º/2021, 13º 2021, 13/2021, 13o/2024)
       const match13 = clean.match(/^13[º°o]?\s*[\/\-\s]?\s*(\d{2}|\d{4})$/);
       if (match13) {
         is13 = true;
-        mes = 12; // 13º segue a regra de dezembro do respectivo ano
+        mes = 12;
         ano = match13[1].length === 2 ? 2000 + Number(match13[1]) : Number(match13[1]);
       } else {
-        // Verifica MM/AAAA, M/AAAA, MM/AA ou MMAAAA
-        const matchNorm = clean.match(/^(\d{1,2})\s*[\/\-]\s*(\d{2}|\d{4})$/) || clean.match(/^(\d{2})(\d{4})$/);
+        const matchNorm =
+          clean.match(/^([a-zç0-9]{1,9})\s*[\/\-]\s*(\d{2}|\d{4})$/) ||
+          clean.match(/^(\d{2})(\d{4})$/);
         if (matchNorm) {
-          mes = Number(matchNorm[1]);
+          mes = MAPA_MESES[matchNorm[1]] || null;
           ano = matchNorm[2].length === 2 ? 2000 + Number(matchNorm[2]) : Number(matchNorm[2]);
         }
       }
@@ -810,9 +937,10 @@
       }
 
       const ym = ano * 100 + mes;
+      const ano2 = String(ano).slice(-2);
       const normalized = is13
         ? `13º/${ano}`
-        : `${String(mes).padStart(2, "0")}/${ano}`;
+        : `${MESES_ABREV[mes - 1]}/${ano2}`;
 
       let aliqPat = 0;
       let aliqDesc = "";
@@ -872,7 +1000,6 @@
         normalized,
         ano: String(ano),
         is13,
-        aliqSeg: 0.14,
         aliqPat,
         aliqDesc,
         leg
@@ -882,12 +1009,19 @@
     let nextId = 1;
     let rows = [];
 
-    function criarLinha(compRaw = "", verba = 0) {
+    function getDefaultSegRate() {
+      const val = parseFloat(document.getElementById("defaultSegRate").value);
+      return isNaN(val) ? 14 : val;
+    }
+
+    function criarLinha(compRaw = "", verba = 0, aliqSegPct = null) {
       const info = resolverCompetencia(compRaw);
+      const pct = aliqSegPct !== null && !isNaN(aliqSegPct) ? Number(aliqSegPct) : getDefaultSegRate();
       return {
         id: nextId++,
         compRaw,
         verba: Number(verba) || 0,
+        aliqSegPct: pct,
         info
       };
     }
@@ -899,8 +1033,9 @@
       const dl = document.getElementById("competenciasSugestoes");
       const opts = [];
       for (let ano = 2019; ano <= 2026; ano++) {
-        for (let m = 1; m <= 12; m++) {
-          opts.push(`<option value="${String(m).padStart(2, "0")}/${ano}">`);
+        const ano2 = String(ano).slice(-2);
+        for (let m = 0; m < 12; m++) {
+          opts.push(`<option value="${MESES_ABREV[m]}/${ano2}">`);
         }
         opts.push(`<option value="13º/${ano}">`);
       }
@@ -933,7 +1068,7 @@
       if (isTrailingEmpty) tr.classList.add("row-trailing-empty");
       if (row.info && row.info.is13) tr.classList.add("row-13");
 
-      const seg = row.info ? row.verba * 0.14 : 0;
+      const seg = row.info ? row.verba * (row.aliqSegPct / 100) : 0;
       const pat = row.info ? row.verba * row.info.aliqPat : 0;
       const sub = seg + pat;
 
@@ -944,7 +1079,7 @@
             type="text"
             class="comp-input"
             list="competenciasSugestoes"
-            placeholder="Ex.: 01/2021"
+            placeholder="Ex.: jan/21"
             value="${row.compRaw}"
           />
         </td>
@@ -958,6 +1093,19 @@
             value="${row.verba ? row.verba.toFixed(2) : ""}"
           />
         </td>
+        <td class="num">
+          <div class="rate-input-wrap">
+            <input
+              type="number"
+              step="0.01"
+              min="0"
+              max="100"
+              class="rate-input"
+              value="${row.aliqSegPct}"
+            />
+            <span class="rate-suffix">%</span>
+          </div>
+        </td>
         <td class="num cell-seg">${row.info ? fmtBRL(seg) : "—"}</td>
         <td class="num cell-pat">${row.info ? fmtBRL(pat) : "—"}</td>
         <td class="num cell-sub">${row.info ? `<strong>${fmtBRL(sub)}</strong>` : "—"}</td>
@@ -965,7 +1113,7 @@
           ${
             row.info
               ? `<span class="leg-text">${row.info.leg}</span>`
-              : `<span class="leg-text empty">${row.compRaw.trim() ? "Competência não reconhecida (use MM/AAAA)" : "Informe a competência"}</span>`
+              : `<span class="leg-text empty">${row.compRaw.trim() ? "Competência não reconhecida (use jan/21 ou 01/2021)" : "Informe a competência"}</span>`
           }
         </td>
         <td class="cell-aliq">
@@ -982,6 +1130,7 @@
 
       const compInput = tr.querySelector(".comp-input");
       const moneyInput = tr.querySelector(".money-input");
+      const rateInput = tr.querySelector(".rate-input");
       const delBtn = tr.querySelector(".btn-del");
 
       compInput.addEventListener("input", () => {
@@ -1007,7 +1156,14 @@
         recalculateAll();
       });
 
-      moneyInput.addEventListener("keydown", (e) => {
+      rateInput.addEventListener("input", () => {
+        const val = parseFloat(rateInput.value);
+        row.aliqSegPct = isNaN(val) ? 0 : val;
+        atualizarLinhaVisual(tr, row);
+        recalculateAll();
+      });
+
+      rateInput.addEventListener("keydown", (e) => {
         if (e.key === "Enter") {
           e.preventDefault();
           const nextTr = tr.nextElementSibling;
@@ -1030,7 +1186,6 @@
     }
 
     function atualizarLinhaVisual(tr, row) {
-      const tbody = document.getElementById("tbodyCalculo");
       const isLast = rows[rows.length - 1]?.id === row.id;
       const isTrailingEmpty = isLast && isRowEmpty(row);
 
@@ -1040,7 +1195,7 @@
       const compInput = tr.querySelector(".comp-input");
       compInput.classList.toggle("invalid", Boolean(row.compRaw.trim() && !row.info));
 
-      const seg = row.info ? row.verba * 0.14 : 0;
+      const seg = row.info ? row.verba * (row.aliqSegPct / 100) : 0;
       const pat = row.info ? row.verba * row.info.aliqPat : 0;
       const sub = seg + pat;
 
@@ -1050,7 +1205,7 @@
 
       tr.querySelector(".cell-leg").innerHTML = row.info
         ? `<span class="leg-text">${row.info.leg}</span>`
-        : `<span class="leg-text empty">${row.compRaw.trim() ? "Competência não reconhecida (use MM/AAAA)" : "Informe a competência"}</span>`;
+        : `<span class="leg-text empty">${row.compRaw.trim() ? "Competência não reconhecida (use jan/21 ou 01/2021)" : "Informe a competência"}</span>`;
 
       tr.querySelector(".cell-aliq").innerHTML = row.info
         ? `<span class="aliq-pill">${row.info.aliqDesc}</span>`
@@ -1106,7 +1261,7 @@
 
       rows.forEach((r) => {
         if (!r.info) return;
-        const seg = r.verba * 0.14;
+        const seg = r.verba * (r.aliqSegPct / 100);
         const pat = r.verba * r.info.aliqPat;
         totVerba += r.verba;
         totSeg += seg;
@@ -1177,14 +1332,22 @@
         : `<tr><td colspan="6" style="text-align:center;color:var(--text-muted);padding:18px;">Nenhuma competência lançada ainda.</td></tr>`;
     }
 
+    // Aplicar Alíquota Segurado padrão em todas as linhas
+    document.getElementById("btnApplyDefaultRate").addEventListener("click", () => {
+      const pct = getDefaultSegRate();
+      rows.forEach((r) => (r.aliqSegPct = pct));
+      renderAllRows();
+    });
+
     // Preencher Exemplo da Planilha (ILUSKA - 114023)
     document.getElementById("btnExample").addEventListener("click", () => {
       document.getElementById("srvId").value = "114023";
       document.getElementById("srvNome").value = "ILUSKA";
-      document.getElementById("srvCpf").value = "";
-      document.getElementById("srvCargo").value = "";
+      document.getElementById("srvCpf").value = "-";
+      document.getElementById("srvCargo").value = "-";
+      document.getElementById("defaultSegRate").value = "14";
 
-      rows = EXEMPLO_PLANILHA.map(([comp, val]) => criarLinha(comp, val));
+      rows = EXEMPLO_PLANILHA.map(([comp, val]) => criarLinha(comp, val, 14));
       renderAllRows();
     });
 
@@ -1198,7 +1361,7 @@
       renderAllRows();
     });
 
-    // Colar do Excel (suporta 1 ou 2 colunas)
+    // Colar do Excel (suporta 1, 2 ou 3 colunas)
     const modal = document.getElementById("pasteModal");
     document.getElementById("btnPasteModal").addEventListener("click", () => {
       document.getElementById("pasteArea").value = "";
@@ -1221,7 +1384,7 @@
 
       const parseNum = (str) => {
         if (!str) return 0;
-        const cleaned = str.replace(/R\$/gi, "").replace(/\./g, "").replace(",", ".").trim();
+        const cleaned = str.replace(/R\$|%/gi, "").replace(/\./g, "").replace(",", ".").trim();
         const n = parseFloat(cleaned);
         return isNaN(n) ? 0 : n;
       };
@@ -1229,7 +1392,9 @@
       const novasLinhas = [];
       lines.forEach((line) => {
         const cols = line.split(/\t|;/);
-        if (cols.length >= 2) {
+        if (cols.length >= 3) {
+          novasLinhas.push(criarLinha(cols[0].trim(), parseNum(cols[1]), parseNum(cols[2])));
+        } else if (cols.length === 2) {
           novasLinhas.push(criarLinha(cols[0].trim(), parseNum(cols[1])));
         } else {
           const single = cols[0].trim();
@@ -1256,21 +1421,21 @@
       let csv = "\uFEFF";
       csv += `ID DO SERVIDOR;NOME DO SERVIDOR;CPF;CARGO\n`;
       csv += `${id};${nome};${cpf};${cargo}\n\n`;
-      csv += `COMPETÊNCIA;VERBA TEMPORÁRIA;ALÍQ. SEGURADO 14%;ALÍQ. PATRONAL;SUBTOTAL RESTITUIÇÃO;LEGISLAÇÃO;ALÍQUOTA\n`;
+      csv += `COMPETÊNCIA;VERBA TEMPORÁRIA;ALÍQ. SEGURADO (%);CÁLCULO SEGURADO;ALÍQ. PATRONAL CONF. LEGISLAÇÃO;SUBTOTAL RESTITUIÇÃO;LEGISLAÇÃO;ALÍQUOTA\n`;
 
       let totV = 0, totS = 0, totP = 0;
       rows.forEach((r) => {
         if (!r.info) return;
-        const seg = r.verba * 0.14;
+        const seg = r.verba * (r.aliqSegPct / 100);
         const pat = r.verba * r.info.aliqPat;
         const sub = seg + pat;
         totV += r.verba;
         totS += seg;
         totP += pat;
-        csv += `${r.info.normalized};${r.verba.toFixed(2).replace(".", ",")};${seg.toFixed(2).replace(".", ",")};${pat.toFixed(2).replace(".", ",")};${sub.toFixed(2).replace(".", ",")};${r.info.leg};${r.info.aliqDesc}\n`;
+        csv += `${r.info.normalized};${r.verba.toFixed(2).replace(".", ",")};${r.aliqSegPct.toFixed(2).replace(".", ",")}%;${seg.toFixed(2).replace(".", ",")};${pat.toFixed(2).replace(".", ",")};${sub.toFixed(2).replace(".", ",")};${r.info.leg};${r.info.aliqDesc}\n`;
       });
 
-      csv += `TOTAL;${totV.toFixed(2).replace(".", ",")};${totS.toFixed(2).replace(".", ",")};${totP.toFixed(2).replace(".", ",")};${(totS + totP).toFixed(2).replace(".", ",")};;\n`;
+      csv += `TOTAL;${totV.toFixed(2).replace(".", ",")};;${totS.toFixed(2).replace(".", ",")};${totP.toFixed(2).replace(".", ",")};${(totS + totP).toFixed(2).replace(".", ",")};;\n`;
 
       const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
