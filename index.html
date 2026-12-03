@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cálculo Atuarial — Restituição Previdenciária</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-hover: #115e59;
+      --primary-soft: #f0fdfa;
+      --primary-border: #99f6e4;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --radius: 12px;
+    }
+
+    [data-palette="azul"] {
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-soft: #eff6ff;
+      --primary-border: #bfdbfe;
+    }
+
+    [data-palette="esmeralda"] {
+      --primary: #047857;
+      --primary-hover: #065f46;
+      --primary-soft: #ecfdf5;
+      --primary-border: #a7f3d0;
+    }
+
+    [data-palette="indigo"] {
+      --primary: #4338ca;
+      --primary-hover: #3730a3;
+      --primary-soft: #eef2ff;
+      --primary-border: #c7d2fe;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #1e293b;
+      --primary-soft: rgba(20, 184, 166, 0.12);
+      --primary-border: rgba(45, 212, 191, 0.3);
+      --shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    .container {
+      max-width: 1340px;
+      margin: 0 auto;
+      padding: 24px 20px 48px;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .brand h1 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .badge-rule {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+    }
+
+    .brand p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .palette-picker {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      margin-right: 4px;
+    }
+
+    .swatch {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+
+    .swatch:hover { transform: scale(1.15); }
+    .swatch.active { border-color: var(--text); transform: scale(1.15); }
+
+    .btn {
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s;
+    }
+
+    .btn:hover { background: var(--surface-alt); }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .kpi-card.highlight {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+    }
+
+    .kpi-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .kpi-card.highlight .kpi-label { color: var(--primary); }
+
+    .kpi-value {
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-card.highlight .kpi-value { color: var(--primary); }
+
+    .kpi-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 6px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+      overflow-x: auto;
+    }
+
+    .tab-btn {
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 10px 16px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+
+    .tab-btn:hover { color: var(--text); }
+
+    .tab-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Cards & Form */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .hint-text {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .servidor-grid {
+      display: grid;
+      grid-template-columns: 140px 1.6fr 180px 1.4fr;
+      gap: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .field input {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.9rem;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .field input:focus { border-color: var(--primary); }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+
+    thead th {
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 11px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    thead th.num, tbody td.num, tfoot td.num { text-align: right; }
+    thead th.center, tbody td.center { text-align: center; }
+
+    tbody tr {
+      animation: rowFadeIn 0.18s ease-out;
+    }
+
+    @keyframes rowFadeIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    tbody td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      font-variant-numeric: tabular-nums;
+      vertical-align: middle;
+    }
+
+    tbody tr:hover { background: var(--surface-alt); }
+
+    tbody tr.row-13 {
+      background: var(--primary-soft);
+    }
+
+    .row-index {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .comp-input {
+      width: 118px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .comp-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: var(--surface);
+    }
+
+    .comp-input.invalid {
+      border-color: #f59e0b;
+    }
+
+    .money-input {
+      width: 136px;
+      text-align: right;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .money-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: var(--surface);
+    }
+
+    .aliq-pill {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--surface-alt);
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .aliq-pill.empty {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .leg-text {
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+
+    .leg-text.empty {
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    .btn-del {
+      background: transparent;
+      border: none;
+      color: #ef4444;
+      cursor: pointer;
+      font-weight: 700;
+      padding: 4px 7px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+    }
+
+    .btn-del:hover { background: rgba(239, 68, 68, 0.12); }
+
+    tfoot td {
+      background: var(--surface-alt);
+      font-weight: 800;
+      padding: 12px;
+      border-top: 2px solid var(--border);
+      font-variant-numeric: tabular-nums;
+    }
+
+    tfoot tr.grand-total td {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.95rem;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      max-width: 560px;
+      width: 100%;
+      padding: 22px;
+      box-shadow: 0 20px 35px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal h3 { font-size: 1.05rem; margin-bottom: 6px; }
+    .modal p { font-size: 0.84rem; color: var(--text-muted); margin-bottom: 12px; }
+
+    .modal textarea {
+      width: 100%;
+      height: 180px;
+      font-family: monospace;
+      font-size: 0.85rem;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      margin-bottom: 14px;
+      resize: vertical;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    /* Print */
+    @media print {
+      .toolbar, .tabs, .no-print, .btn-del, .row-trailing-empty { display: none !important; }
+      body { background: #ffffff; color: #000000; }
+      .container { max-width: 100%; padding: 0; }
+      .card, .kpi-card { box-shadow: none; border: 1px solid #cbd5e1; break-inside: avoid; }
+      .money-input, .comp-input { border: none; background: transparent; padding: 0; width: auto; }
+      .tab-panel { display: block !important; }
+      #tab-tabela { page-break-before: always; }
+    }
+
+    @media (max-width: 960px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .servidor-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 560px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+      .servidor-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body data-palette="teal" data-theme="light">
+  <div class="container">
+    <!-- Cabeçalho -->
+    <header class="topbar">
+      <div class="brand">
+        <h1>
+          Cálculo Atuarial — Restituição Previdenciária
+          <span class="badge-rule">Lançamento Dinâmico</span>
+        </h1>
+        <p>Informe a competência e a verba temporária: a legislação e as alíquotas são puxadas automaticamente</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="palette-picker" title="Paleta de cores">
+          <button class="swatch active" data-set-palette="teal" style="background:#0f766e" aria-label="Verde-azulado"></button>
+          <button class="swatch" data-set-palette="azul" style="background:#1d4ed8" aria-label="Azul"></button>
+          <button class="swatch" data-set-palette="esmeralda" style="background:#047857" aria-label="Esmeralda"></button>
+          <button class="swatch" data-set-palette="indigo" style="background:#4338ca" aria-label="Índigo"></button>
+        </div>
+        <button class="btn" id="btnTheme">🌙 Modo Escuro</button>
+        <button class="btn" id="btnExample">📋 Preencher Exemplo</button>
+        <button class="btn" id="btnPasteModal">📥 Colar do Excel</button>
+        <button class="btn" id="btnClear">🧹 Limpar</button>
+        <button class="btn" id="btnExportCsv">⬇️ Exportar CSV</button>
+        <button class="btn btn-primary" onclick="window.print()">🖨️ Imprimir / PDF</button>
+      </div>
+    </header>
+
+    <!-- Cards de Resumo (KPIs) -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Base Verba Temporária</div>
+        <div class="kpi-value" id="kpiVerba">R$ 0,00</div>
+        <div class="kpi-sub" id="kpiCount">0 competências lançadas</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Alíq. Segurado (14%)</div>
+        <div class="kpi-value" id="kpiSegurado">R$ 0,00</div>
+        <div class="kpi-sub">Contribuição retida do servidor</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Alíq. Patronal (Legislação)</div>
+        <div class="kpi-value" id="kpiPatronal">R$ 0,00</div>
+        <div class="kpi-sub">Conforme competência informada</div>
+      </div>
+      <div class="kpi-card highlight">
+        <div class="kpi-label">Total de Restituição</div>
+        <div class="kpi-value" id="kpiTotal">R$ 0,00</div>
+        <div class="kpi-sub">Soma Segurado + Patronal</div>
+      </div>
+    </section>
+
+    <!-- Abas -->
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="tab-calculo">📊 Cálculo Atuarial (Folha)</button>
+      <button class="tab-btn" data-tab="tab-consolidado">📑 Consolidado por Legislação & Ano</button>
+      <button class="tab-btn" data-tab="tab-tabela">⚖️ Tabela Atuarial (Referência)</button>
+    </nav>
+
+    <!-- ABA 1: CÁLCULO ATUARIAL -->
+    <section id="tab-calculo" class="tab-panel active">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Identificação do Servidor</h2>
+        </div>
+        <div class="servidor-grid">
+          <div class="field">
+            <label for="srvId">ID do Servidor</label>
+            <input type="text" id="srvId" placeholder="Ex.: 114023" />
+          </div>
+          <div class="field">
+            <label for="srvNome">Nome do Servidor</label>
+            <input type="text" id="srvNome" placeholder="Nome completo" />
+          </div>
+          <div class="field">
+            <label for="srvCpf">CPF</label>
+            <input type="text" id="srvCpf" placeholder="000.000.000-00" maxlength="14" />
+          </div>
+          <div class="field">
+            <label for="srvCargo">Cargo</label>
+            <input type="text" id="srvCargo" placeholder="Cargo efetivo" />
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Memória de Cálculo por Competência</h2>
+            <p class="hint-text">Digite a competência (ex.: <strong>01/2021</strong> ou <strong>13º/2021</strong>) e o valor — novas linhas aparecem automaticamente abaixo.</p>
+          </div>
+        </div>
+
+        <datalist id="competenciasSugestoes"></datalist>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th class="center" style="width: 46px;">#</th>
+                <th style="width: 138px;">Competência</th>
+                <th class="num" style="width: 156px;">Verba Temporária (R$)</th>
+                <th class="num">Alíq. Segurado 14%</th>
+                <th class="num">Alíq. Patronal (R$)</th>
+                <th class="num">Subtotal Restituição</th>
+                <th>Legislação (Automática)</th>
+                <th>Alíquota Patronal</th>
+                <th class="no-print" style="width: 42px;"></th>
+              </tr>
+            </thead>
+            <tbody id="tbodyCalculo"></tbody>
+            <tfoot>
+              <tr>
+                <td colspan="2">TOTAL GERAL</td>
+                <td class="num" id="ftVerba">R$ 0,00</td>
+                <td class="num" id="ftSegurado">R$ 0,00</td>
+                <td class="num" id="ftPatronal">R$ 0,00</td>
+                <td class="num" id="ftSubtotal">R$ 0,00</td>
+                <td colspan="3"></td>
+              </tr>
+              <tr class="grand-total">
+                <td colspan="3">TOTAL DE RESTITUIÇÃO (SEGURADO + PATRONAL)</td>
+                <td class="num" colspan="3" id="ftGrandTotal">R$ 0,00</td>
+                <td colspan="3"></td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA 2: CONSOLIDADO -->
+    <section id="tab-consolidado" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Resumo Consolidado por Legislação</h2>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Legislação</th>
+                <th class="num">Competências</th>
+                <th class="num">Base Verba Temporária</th>
+                <th class="num">Alíq. Segurado (14%)</th>
+                <th class="num">Alíq. Patronal</th>
+                <th class="num">Total Restituição</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyLegislacao"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Resumo Consolidado por Exercício (Ano)</h2>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Exercício</th>
+                <th class="num">Competências</th>
+                <th class="num">Base Verba Temporária</th>
+                <th class="num">Alíq. Segurado (14%)</th>
+                <th class="num">Alíq. Patronal</th>
+                <th class="num">Total Restituição</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyAno"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA 3: TABELA ATUARIAL DE REFERÊNCIA -->
+    <section id="tab-tabela" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Histórico de Alíquotas Patronais — Legislação Municipal (ATUARIAL TABELA)</h2>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Competência / Vigência</th>
+                <th>Legislação</th>
+                <th>Alíquota Patronal Normal (Custo Normal)</th>
+                <th>Alíquota Suplementar (Déficit Atuarial)</th>
+                <th>Alíquota Patronal Total na Folha (%)</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyRef"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Modal Colar do Excel -->
+  <div class="modal-backdrop" id="pasteModal">
+    <div class="modal">
+      <h3>Colar Dados do Excel</h3>
+      <p>Você pode colar <strong>2 colunas</strong> (Competência + Verba Temporária) ou <strong>1 coluna</strong> (apenas Competências ou apenas Valores). As linhas e legislações serão geradas automaticamente.</p>
+      <textarea id="pasteArea" placeholder="01/2021&#9;1345,10&#10;02/2021&#9;1494,56&#10;03/2021&#9;1544,37"></textarea>
+      <div class="modal-actions">
+        <button class="btn" id="btnCancelPaste">Cancelar</button>
+        <button class="btn btn-primary" id="btnApplyPaste">Aplicar Lançamentos</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const TABELA_REFERENCIA = [
+      ["04/2011 a 2018", "Lei Complementar nº 153/2011", "Definido em avaliação atuarial", "Definido em avaliação atuarial", "Variável"],
+      ["2019 (Inicial)", "Lei Complementar nº 219/2019", "Custo operacional normal", "Escalonamento de amortização", "17,82%"],
+      ["07/2019 a 12/2020", "Lei Complementar nº 239/2019", "Custo normal atuarial", "Custo especial escalonado", "22,94%"],
+      ["01/2021", "Lei Complementar nº 242/2020 (c/c LC 247/2020)", "7,43%", "7,80% (ou 7,09% retroativo)", "15,23% (ou 14,52%)"],
+      ["02/2021 a 11/2021", "Lei Complementar nº 245/2020", "9,95%", "7,80%", "17,75%"],
+      ["12/2021 e 13º/2021", "Lei Complementar nº 257/2021", "14,00%", "7,80%", "21,80%"],
+      ["01/2022 a 10/2022", "Lei Complementar nº 257/2021", "14,27%", "8,60%", "22,87%"],
+      ["11/2022, 12/2022 e 13º/2022", "Lei Complementar nº 277/2022", "15,39%", "11,10%", "26,49%"],
+      ["01/2023 a 08/2023", "Lei Complementar nº 277/2022", "15,39%", "11,86%", "27,25%"],
+      ["09/2023 a 11/2023", "Lei Complementar nº 303/2023", "15,39%", "0,00% (Substituído por Aportes)", "15,39%"],
+      ["12/2023 a 10/2024 (inc. 13º/2023)", "Lei Complementar nº 303/2023", "15,96%", "0,00% (Mantido via Aportes)", "15,96%"],
+      ["11/2024 a 02/2026 (inc. 13º/2024 e 13º/2025)", "Lei Complementar nº 316/2024", "14,65%", "0,00% (Mantido via Aportes)", "14,65%"]
+    ];
+
+    const EXEMPLO_PLANILHA = [
+      ["01/2021", 1345.10], ["02/2021", 1494.56], ["03/2021", 1544.37], ["04/2021", 1444.74],
+      ["05/2021", 1494.56], ["06/2021", 1494.56], ["07/2021", 1496.56], ["08/2021", 1494.55],
+      ["09/2021", 1494.56], ["10/2021", 1494.56], ["11/2021", 1494.56], ["12/2021", 1494.56],
+      ["13º 2021", 1494.56], ["01/2022", 1546.63], ["02/2022", 1510.04], ["03/2022", 1562.11],
+      ["04/2022", 1562.11], ["05/2022", 1719.26], ["06/2022", 1719.26], ["07/2022", 1719.26],
+      ["08/2022", 1719.26], ["09/2022", 1719.26], ["10/2022", 1719.26], ["11/2022", 2253.57],
+      ["12/2022", 1719.26], ["13º 2022", 1719.26], ["01/2023", 1719.26], ["02/2023", 1719.26],
+      ["03/2023", 1818.81], ["04/2023", 1818.81], ["05/2023", 1819.81], ["06/2023", 1818.81],
+      ["07/2023", 1818.81], ["08/2023", 1818.81], ["09/2023", 1818.81], ["10/2023", 1771.39],
+      ["11/2023", 1818.81], ["12/2023", 1818.81], ["13º/2023", 1818.81], ["01/2024", 1818.81],
+      ["02/2024", 1754.12], ["03/2024", 1902.84], ["04/2024", 1902.84], ["05/2024", 1902.84],
+      ["06/2024", 2093.12], ["07/2024", 1712.55], ["08/2024", 1902.84], ["09/2024", 1902.84],
+      ["10/2024", 1902.84], ["11/2024", 1902.84], ["12/2024", 1902.84], ["13º/2024", 1902.84],
+      ["01/2025", 1902.84], ["02/2025", 1902.84], ["03/2025", 1937.25], ["04/2025", 1994.74],
+      ["05/2025", 1994.74], ["06/2025", 1994.74], ["07/2025", 1994.74], ["08/2025", 1994.73],
+      ["09/2025", 1994.74], ["10/2025", 1994.74], ["11/2025", 1994.74], ["12/2025", 1994.74],
+      ["13º/2025", 1994.74], ["01/2026", 1994.74], ["02/2026", 1994.74]
+    ];
+
+    /**
+     * Identifica automaticamente a legislação e as alíquotas a partir do texto digitado na competência.
+     * Aceita formatos como: "01/2021", "1/2021", "01/21", "012021", "13º/2021", "13º 2021", "13/2023".
+     */
+    function resolverCompetencia(raw) {
+      if (!raw || !raw.trim()) return null;
+      const clean = raw.trim().toLowerCase();
+
+      let mes = null;
+      let ano = null;
+      let is13 = false;
+
+      // Verifica 13º salário (ex.: 13º/2021, 13º 2021, 13/2021, 13o/2024)
+      const match13 = clean.match(/^13[º°o]?\s*[\/\-\s]?\s*(\d{2}|\d{4})$/);
+      if (match13) {
+        is13 = true;
+        mes = 12; // 13º segue a regra de dezembro do respectivo ano
+        ano = match13[1].length === 2 ? 2000 + Number(match13[1]) : Number(match13[1]);
+      } else {
+        // Verifica MM/AAAA, M/AAAA, MM/AA ou MMAAAA
+        const matchNorm = clean.match(/^(\d{1,2})\s*[\/\-]\s*(\d{2}|\d{4})$/) || clean.match(/^(\d{2})(\d{4})$/);
+        if (matchNorm) {
+          mes = Number(matchNorm[1]);
+          ano = matchNorm[2].length === 2 ? 2000 + Number(matchNorm[2]) : Number(matchNorm[2]);
+        }
+      }
+
+      if (!mes || !ano || mes < 1 || mes > 12 || ano < 2011 || ano > 2099) {
+        return null;
+      }
+
+      const ym = ano * 100 + mes;
+      const normalized = is13
+        ? `13º/${ano}`
+        : `${String(mes).padStart(2, "0")}/${ano}`;
+
+      let aliqPat = 0;
+      let aliqDesc = "";
+      let leg = "";
+
+      if (ym >= 202411) {
+        aliqPat = 0.1465;
+        aliqDesc = "14,65%";
+        leg = "Lei Complementar nº 316/2024";
+      } else if (ym >= 202312 && ym <= 202410) {
+        aliqPat = 0.1596;
+        aliqDesc = "15,96%";
+        leg = "Lei Complementar nº 303/2023";
+      } else if (ym >= 202309 && ym <= 202311) {
+        aliqPat = 0.1539;
+        aliqDesc = "15,39%";
+        leg = "Lei Complementar nº 303/2023";
+      } else if (ym >= 202301 && ym <= 202308) {
+        aliqPat = 0.2725;
+        aliqDesc = "15,39%+11,86%= 27,25%";
+        leg = "Lei Complementar nº 277/2022";
+      } else if (ym >= 202211 && ym <= 202212) {
+        aliqPat = 0.2649;
+        aliqDesc = "15,39%+11,10%= 26,49%";
+        leg = "Lei Complementar nº 277/2022";
+      } else if (ym >= 202201 && ym <= 202210) {
+        aliqPat = 0.2287;
+        aliqDesc = "14,27%+8,60%= 22,87%";
+        leg = "Lei Complementar nº 257/2021";
+      } else if (ym === 202112) {
+        aliqPat = 0.2180;
+        aliqDesc = "14%+7,80%= 21,80%";
+        leg = "Lei Complementar nº 257/2021";
+      } else if (ym >= 202102 && ym <= 202111) {
+        aliqPat = 0.1775;
+        aliqDesc = "9,95%+7,80%= 17,75%";
+        leg = "Lei Complementar 245/2020";
+      } else if (ym === 202101) {
+        aliqPat = 0.1523;
+        aliqDesc = "7,43%+7,80%= 15,23%";
+        leg = "Lei Complementar nº 242/2020 (c/c LC 247/2020)";
+      } else if (ym >= 201907 && ym <= 202012) {
+        aliqPat = 0.2294;
+        aliqDesc = "22,94%";
+        leg = "Lei Complementar nº 239/2019";
+      } else if (ym >= 201901 && ym <= 201906) {
+        aliqPat = 0.1782;
+        aliqDesc = "17,82%";
+        leg = "Lei Complementar nº 219/2019";
+      } else {
+        aliqPat = 0;
+        aliqDesc = "Variável (Avaliação Atuarial)";
+        leg = "Lei Complementar nº 153/2011";
+      }
+
+      return {
+        normalized,
+        ano: String(ano),
+        is13,
+        aliqSeg: 0.14,
+        aliqPat,
+        aliqDesc,
+        leg
+      };
+    }
+
+    let nextId = 1;
+    let rows = [];
+
+    function criarLinha(compRaw = "", verba = 0) {
+      const info = resolverCompetencia(compRaw);
+      return {
+        id: nextId++,
+        compRaw,
+        verba: Number(verba) || 0,
+        info
+      };
+    }
+
+    const fmtBRL = (val) =>
+      val.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+
+    function popularDatalist() {
+      const dl = document.getElementById("competenciasSugestoes");
+      const opts = [];
+      for (let ano = 2019; ano <= 2026; ano++) {
+        for (let m = 1; m <= 12; m++) {
+          opts.push(`<option value="${String(m).padStart(2, "0")}/${ano}">`);
+        }
+        opts.push(`<option value="13º/${ano}">`);
+      }
+      dl.innerHTML = opts.join("");
+    }
+
+    function renderTabelaRef() {
+      const tbody = document.getElementById("tbodyRef");
+      tbody.innerHTML = TABELA_REFERENCIA.map(
+        (r) => `
+        <tr>
+          <td><strong>${r[0]}</strong></td>
+          <td>${r[1]}</td>
+          <td>${r[2]}</td>
+          <td>${r[3]}</td>
+          <td><span class="aliq-pill">${r[4]}</span></td>
+        </tr>`
+      ).join("");
+    }
+
+    function isRowEmpty(row) {
+      return row.compRaw.trim() === "" && (!row.verba || row.verba === 0);
+    }
+
+    function construirElementoLinha(row, index, totalRows) {
+      const tr = document.createElement("tr");
+      tr.dataset.id = row.id;
+
+      const isTrailingEmpty = index === totalRows - 1 && isRowEmpty(row);
+      if (isTrailingEmpty) tr.classList.add("row-trailing-empty");
+      if (row.info && row.info.is13) tr.classList.add("row-13");
+
+      const seg = row.info ? row.verba * 0.14 : 0;
+      const pat = row.info ? row.verba * row.info.aliqPat : 0;
+      const sub = seg + pat;
+
+      tr.innerHTML = `
+        <td class="center"><span class="row-index">${index + 1}</span></td>
+        <td>
+          <input
+            type="text"
+            class="comp-input"
+            list="competenciasSugestoes"
+            placeholder="Ex.: 01/2021"
+            value="${row.compRaw}"
+          />
+        </td>
+        <td class="num">
+          <input
+            type="number"
+            step="0.01"
+            min="0"
+            class="money-input"
+            placeholder="0,00"
+            value="${row.verba ? row.verba.toFixed(2) : ""}"
+          />
+        </td>
+        <td class="num cell-seg">${row.info ? fmtBRL(seg) : "—"}</td>
+        <td class="num cell-pat">${row.info ? fmtBRL(pat) : "—"}</td>
+        <td class="num cell-sub">${row.info ? `<strong>${fmtBRL(sub)}</strong>` : "—"}</td>
+        <td class="cell-leg">
+          ${
+            row.info
+              ? `<span class="leg-text">${row.info.leg}</span>`
+              : `<span class="leg-text empty">${row.compRaw.trim() ? "Competência não reconhecida (use MM/AAAA)" : "Informe a competência"}</span>`
+          }
+        </td>
+        <td class="cell-aliq">
+          ${
+            row.info
+              ? `<span class="aliq-pill">${row.info.aliqDesc}</span>`
+              : `<span class="aliq-pill empty">—</span>`
+          }
+        </td>
+        <td class="no-print center">
+          ${!isTrailingEmpty ? `<button type="button" class="btn-del" title="Remover linha">✕</button>` : ""}
+        </td>
+      `;
+
+      const compInput = tr.querySelector(".comp-input");
+      const moneyInput = tr.querySelector(".money-input");
+      const delBtn = tr.querySelector(".btn-del");
+
+      compInput.addEventListener("input", () => {
+        row.compRaw = compInput.value;
+        row.info = resolverCompetencia(row.compRaw);
+        atualizarLinhaVisual(tr, row);
+        garantirLinhaSeguinte();
+        recalculateAll();
+      });
+
+      compInput.addEventListener("blur", () => {
+        if (row.info && compInput.value.trim() !== row.info.normalized) {
+          row.compRaw = row.info.normalized;
+          compInput.value = row.info.normalized;
+          atualizarLinhaVisual(tr, row);
+        }
+      });
+
+      moneyInput.addEventListener("input", () => {
+        row.verba = parseFloat(moneyInput.value) || 0;
+        atualizarLinhaVisual(tr, row);
+        garantirLinhaSeguinte();
+        recalculateAll();
+      });
+
+      moneyInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          const nextTr = tr.nextElementSibling;
+          if (nextTr) {
+            const nextComp = nextTr.querySelector(".comp-input");
+            if (nextComp) nextComp.focus();
+          }
+        }
+      });
+
+      if (delBtn) {
+        delBtn.addEventListener("click", () => {
+          rows = rows.filter((r) => r.id !== row.id);
+          if (rows.length === 0) rows.push(criarLinha());
+          renderAllRows();
+        });
+      }
+
+      return tr;
+    }
+
+    function atualizarLinhaVisual(tr, row) {
+      const tbody = document.getElementById("tbodyCalculo");
+      const isLast = rows[rows.length - 1]?.id === row.id;
+      const isTrailingEmpty = isLast && isRowEmpty(row);
+
+      tr.classList.toggle("row-trailing-empty", isTrailingEmpty);
+      tr.classList.toggle("row-13", Boolean(row.info && row.info.is13));
+
+      const compInput = tr.querySelector(".comp-input");
+      compInput.classList.toggle("invalid", Boolean(row.compRaw.trim() && !row.info));
+
+      const seg = row.info ? row.verba * 0.14 : 0;
+      const pat = row.info ? row.verba * row.info.aliqPat : 0;
+      const sub = seg + pat;
+
+      tr.querySelector(".cell-seg").textContent = row.info ? fmtBRL(seg) : "—";
+      tr.querySelector(".cell-pat").textContent = row.info ? fmtBRL(pat) : "—";
+      tr.querySelector(".cell-sub").innerHTML = row.info ? `<strong>${fmtBRL(sub)}</strong>` : "—";
+
+      tr.querySelector(".cell-leg").innerHTML = row.info
+        ? `<span class="leg-text">${row.info.leg}</span>`
+        : `<span class="leg-text empty">${row.compRaw.trim() ? "Competência não reconhecida (use MM/AAAA)" : "Informe a competência"}</span>`;
+
+      tr.querySelector(".cell-aliq").innerHTML = row.info
+        ? `<span class="aliq-pill">${row.info.aliqDesc}</span>`
+        : `<span class="aliq-pill empty">—</span>`;
+
+      const actionCell = tr.querySelector("td:last-child");
+      if (!isTrailingEmpty && !actionCell.querySelector(".btn-del")) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "btn-del";
+        btn.title = "Remover linha";
+        btn.textContent = "✕";
+        btn.addEventListener("click", () => {
+          rows = rows.filter((r) => r.id !== row.id);
+          if (rows.length === 0) rows.push(criarLinha());
+          renderAllRows();
+        });
+        actionCell.appendChild(btn);
+      }
+    }
+
+    function garantirLinhaSeguinte() {
+      const lastRow = rows[rows.length - 1];
+      if (!lastRow || !isRowEmpty(lastRow)) {
+        const nova = criarLinha();
+        rows.push(nova);
+        const tbody = document.getElementById("tbodyCalculo");
+        const tr = construirElementoLinha(nova, rows.length - 1, rows.length);
+        tbody.appendChild(tr);
+      }
+    }
+
+    function renderAllRows() {
+      if (rows.length === 0 || !isRowEmpty(rows[rows.length - 1])) {
+        rows.push(criarLinha());
+      }
+      const tbody = document.getElementById("tbodyCalculo");
+      tbody.innerHTML = "";
+      rows.forEach((row, idx) => {
+        tbody.appendChild(construirElementoLinha(row, idx, rows.length));
+      });
+      recalculateAll();
+    }
+
+    function recalculateAll() {
+      let totVerba = 0;
+      let totSeg = 0;
+      let totPat = 0;
+      let validCount = 0;
+
+      const byLeg = {};
+      const byAno = {};
+
+      rows.forEach((r) => {
+        if (!r.info) return;
+        const seg = r.verba * 0.14;
+        const pat = r.verba * r.info.aliqPat;
+        totVerba += r.verba;
+        totSeg += seg;
+        totPat += pat;
+        validCount++;
+
+        const leg = r.info.leg;
+        if (!byLeg[leg]) byLeg[leg] = { count: 0, verba: 0, seg: 0, pat: 0 };
+        byLeg[leg].count += 1;
+        byLeg[leg].verba += r.verba;
+        byLeg[leg].seg += seg;
+        byLeg[leg].pat += pat;
+
+        const ano = r.info.ano;
+        if (!byAno[ano]) byAno[ano] = { count: 0, verba: 0, seg: 0, pat: 0 };
+        byAno[ano].count += 1;
+        byAno[ano].verba += r.verba;
+        byAno[ano].seg += seg;
+        byAno[ano].pat += pat;
+      });
+
+      const grandTotal = totSeg + totPat;
+
+      document.getElementById("kpiVerba").textContent = fmtBRL(totVerba);
+      document.getElementById("kpiCount").textContent = `${validCount} ${validCount === 1 ? "competência lançada" : "competências lançadas"}`;
+      document.getElementById("kpiSegurado").textContent = fmtBRL(totSeg);
+      document.getElementById("kpiPatronal").textContent = fmtBRL(totPat);
+      document.getElementById("kpiTotal").textContent = fmtBRL(grandTotal);
+
+      document.getElementById("ftVerba").textContent = fmtBRL(totVerba);
+      document.getElementById("ftSegurado").textContent = fmtBRL(totSeg);
+      document.getElementById("ftPatronal").textContent = fmtBRL(totPat);
+      document.getElementById("ftSubtotal").textContent = fmtBRL(grandTotal);
+      document.getElementById("ftGrandTotal").textContent = fmtBRL(grandTotal);
+
+      const legEntries = Object.entries(byLeg);
+      document.getElementById("tbodyLegislacao").innerHTML = legEntries.length
+        ? legEntries
+            .map(
+              ([leg, d]) => `
+              <tr>
+                <td><strong>${leg}</strong></td>
+                <td class="num">${d.count}</td>
+                <td class="num">${fmtBRL(d.verba)}</td>
+                <td class="num">${fmtBRL(d.seg)}</td>
+                <td class="num">${fmtBRL(d.pat)}</td>
+                <td class="num"><strong>${fmtBRL(d.seg + d.pat)}</strong></td>
+              </tr>`
+            )
+            .join("")
+        : `<tr><td colspan="6" style="text-align:center;color:var(--text-muted);padding:18px;">Nenhuma competência lançada ainda.</td></tr>`;
+
+      const anoEntries = Object.entries(byAno).sort((a, b) => Number(a[0]) - Number(b[0]));
+      document.getElementById("tbodyAno").innerHTML = anoEntries.length
+        ? anoEntries
+            .map(
+              ([ano, d]) => `
+              <tr>
+                <td><strong>${ano}</strong></td>
+                <td class="num">${d.count}</td>
+                <td class="num">${fmtBRL(d.verba)}</td>
+                <td class="num">${fmtBRL(d.seg)}</td>
+                <td class="num">${fmtBRL(d.pat)}</td>
+                <td class="num"><strong>${fmtBRL(d.seg + d.pat)}</strong></td>
+              </tr>`
+            )
+            .join("")
+        : `<tr><td colspan="6" style="text-align:center;color:var(--text-muted);padding:18px;">Nenhuma competência lançada ainda.</td></tr>`;
+    }
+
+    // Preencher Exemplo da Planilha (ILUSKA - 114023)
+    document.getElementById("btnExample").addEventListener("click", () => {
+      document.getElementById("srvId").value = "114023";
+      document.getElementById("srvNome").value = "ILUSKA";
+      document.getElementById("srvCpf").value = "";
+      document.getElementById("srvCargo").value = "";
+
+      rows = EXEMPLO_PLANILHA.map(([comp, val]) => criarLinha(comp, val));
+      renderAllRows();
+    });
+
+    // Limpar tudo (volta para 1 linha em branco)
+    document.getElementById("btnClear").addEventListener("click", () => {
+      document.getElementById("srvId").value = "";
+      document.getElementById("srvNome").value = "";
+      document.getElementById("srvCpf").value = "";
+      document.getElementById("srvCargo").value = "";
+      rows = [criarLinha()];
+      renderAllRows();
+    });
+
+    // Colar do Excel (suporta 1 ou 2 colunas)
+    const modal = document.getElementById("pasteModal");
+    document.getElementById("btnPasteModal").addEventListener("click", () => {
+      document.getElementById("pasteArea").value = "";
+      modal.classList.add("open");
+    });
+    document.getElementById("btnCancelPaste").addEventListener("click", () => {
+      modal.classList.remove("open");
+    });
+    document.getElementById("btnApplyPaste").addEventListener("click", () => {
+      const lines = document
+        .getElementById("pasteArea")
+        .value.split(/\r?\n/)
+        .map((l) => l.trim())
+        .filter((l) => l.length > 0);
+
+      if (lines.length === 0) {
+        modal.classList.remove("open");
+        return;
+      }
+
+      const parseNum = (str) => {
+        if (!str) return 0;
+        const cleaned = str.replace(/R\$/gi, "").replace(/\./g, "").replace(",", ".").trim();
+        const n = parseFloat(cleaned);
+        return isNaN(n) ? 0 : n;
+      };
+
+      const novasLinhas = [];
+      lines.forEach((line) => {
+        const cols = line.split(/\t|;/);
+        if (cols.length >= 2) {
+          novasLinhas.push(criarLinha(cols[0].trim(), parseNum(cols[1])));
+        } else {
+          const single = cols[0].trim();
+          if (resolverCompetencia(single)) {
+            novasLinhas.push(criarLinha(single, 0));
+          } else {
+            novasLinhas.push(criarLinha("", parseNum(single)));
+          }
+        }
+      });
+
+      rows = novasLinhas;
+      modal.classList.remove("open");
+      renderAllRows();
+    });
+
+    // Exportar CSV
+    document.getElementById("btnExportCsv").addEventListener("click", () => {
+      const id = document.getElementById("srvId").value || "-";
+      const nome = document.getElementById("srvNome").value || "-";
+      const cpf = document.getElementById("srvCpf").value || "-";
+      const cargo = document.getElementById("srvCargo").value || "-";
+
+      let csv = "\uFEFF";
+      csv += `ID DO SERVIDOR;NOME DO SERVIDOR;CPF;CARGO\n`;
+      csv += `${id};${nome};${cpf};${cargo}\n\n`;
+      csv += `COMPETÊNCIA;VERBA TEMPORÁRIA;ALÍQ. SEGURADO 14%;ALÍQ. PATRONAL;SUBTOTAL RESTITUIÇÃO;LEGISLAÇÃO;ALÍQUOTA\n`;
+
+      let totV = 0, totS = 0, totP = 0;
+      rows.forEach((r) => {
+        if (!r.info) return;
+        const seg = r.verba * 0.14;
+        const pat = r.verba * r.info.aliqPat;
+        const sub = seg + pat;
+        totV += r.verba;
+        totS += seg;
+        totP += pat;
+        csv += `${r.info.normalized};${r.verba.toFixed(2).replace(".", ",")};${seg.toFixed(2).replace(".", ",")};${pat.toFixed(2).replace(".", ",")};${sub.toFixed(2).replace(".", ",")};${r.info.leg};${r.info.aliqDesc}\n`;
+      });
+
+      csv += `TOTAL;${totV.toFixed(2).replace(".", ",")};${totS.toFixed(2).replace(".", ",")};${totP.toFixed(2).replace(".", ",")};${(totS + totP).toFixed(2).replace(".", ",")};;\n`;
+
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `calculo-atuarial-${nome.toLowerCase().replace(/\s+/g, "-") || "servidor"}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    // Máscara CPF
+    document.getElementById("srvCpf").addEventListener("input", (e) => {
+      let v = e.target.value.replace(/\D/g, "").slice(0, 11);
+      v = v.replace(/(\d{3})(\d)/, "$1.$2");
+      v = v.replace(/(\d{3})(\d)/, "$1.$2");
+      v = v.replace(/(\d{3})(\d{1,2})$/, "$1-$2");
+      e.target.value = v;
+    });
+
+    // Abas
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    // Paleta e Tema Escuro
+    document.querySelectorAll("[data-set-palette]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".swatch").forEach((s) => s.classList.remove("active"));
+        btn.classList.add("active");
+        document.body.dataset.palette = btn.dataset.setPalette;
+      });
+    });
+
+    document.getElementById("btnTheme").addEventListener("click", (e) => {
+      const isDark = document.body.dataset.theme === "dark";
+      document.body.dataset.theme = isDark ? "light" : "dark";
+      e.target.textContent = isDark ? "🌙 Modo Escuro" : "☀️ Modo Claro";
+    });
+
+    // Inicialização com 1 linha em branco
+    popularDatalist();
+    renderTabelaRef();
+    rows = [criarLinha()];
+    renderAllRows();
+  </script>
+</body>
+</html>
